@@ -1,92 +1,51 @@
-# QuikC - Cross-Platform C CLI Tool
+```
+ ██████╗ ██╗   ██╗██╗██╗  ██╗ ██████╗
+██╔═══██╗██║   ██║██║██║ ██╔╝██╔════╝
+██║   ██║██║   ██║██║█████╔╝ ██║     
+██║▄▄ ██║██║   ██║██║██╔═██╗ ██║     
+╚██████╔╝╚██████╔╝██║██║  ██╗╚██████╗
+ ╚══▀▀═╝  ╚═════╝ ╚═╝╚═╝  ╚═╝ ╚═════╝
+```
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey)]()
+**One command. Any platform. Pure C.**
 
-A lightweight, cross-platform CLI tool that simplifies C code compilation and execution across Linux, WSL, and Windows.
+[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Open Source](https://img.shields.io/badge/Open%20Source-❤️-red.svg)]()
 
-## Features
+Compile and run C code instantly across Linux, Windows, and macOS.
 
-- **One-command compilation and execution**
-- **Cross-platform compatibility** (Linux, WSL, Windows)
-- **Automatic compiler detection** (gcc, clang, MSVC)
-- **Educational-friendly output**
-- **Minimal dependencies** (pure C)
+## Why QuikC?
+
+🚀 **Zero setup** - Just compile and run  
+🌍 **Cross-platform** - Linux, Windows, macOS  
+🔍 **Smart detection** - Finds your compiler automatically  
+📚 **Beginner-friendly** - Perfect for learning C  
+💡 **Open source** - Community-driven development
 
 ## Quick Start
 
 ```bash
-# Build the tool
-make
+# Get QuikC
+git clone https://github.com/yourusername/quikc.git && cd quikc && make
 
-# Compile and run a C file
-./build/quikc examples/hello.c
-
-# Compile only (don't run)
-./build/quikc --no-run myprogram.c
-
-# Use specific compiler
-./build/quikc --compiler clang myprogram.c
+# Use it
+./build/quikc hello.c    # Compile + run
+./build/quikc --help     # See options
 ```
 
-## Usage
+## Open Source ❤️
 
-```
-quikc [options] <source_file>
+**Built by developers, for developers.**
 
-Options:
-  -h, --help        Show help message
-  -v, --version     Show version information
-  -c, --compiler    Specify compiler (default: gcc)
-  -o, --output      Specify output executable name
-  --no-run          Compile only, don't run
-  --verbose         Enable verbose output
-```
+- 🐛 Found a bug? [Open an issue](../../issues)
+- 💡 Have an idea? [Start a discussion](../../discussions)  
+- 🔧 Want to contribute? [Fork and PR](../../fork)
 
-## Building
+**Need a compiler?**
+- Linux: `sudo apt install gcc`
+- Windows: [MinGW-w64](https://www.mingw-w64.org/)
+- macOS: `xcode-select --install`
 
-```bash
-# Debug build
-make debug
+---
 
-# Release build
-make release
-
-# Clean build files
-make clean
-
-# Run tests
-make test
-```
-
-## Platform Support
-
-- **Linux**: Native support with gcc/clang
-- **WSL**: Full Linux compatibility
-- **Windows**: MinGW-w64, MSYS2, or Visual Studio
-
-## Installation
-
-### Prerequisites
-Install a C compiler:
-- **Linux/WSL**: `sudo apt install gcc` or `sudo apt install clang`
-- **Windows**: Install [MinGW-w64](https://www.mingw-w64.org/) or [Visual Studio](https://visualstudio.microsoft.com/)
-- **macOS**: `xcode-select --install`
-
-### Build from Source
-```bash
-git clone https://github.com/yourusername/quikc.git
-cd quikc
-make
-```
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## License
-
-MIT License - see [LICENSE](LICENSE) file for details.
+**MIT Licensed** • **Community Driven** • **Always Free**

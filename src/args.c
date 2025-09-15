@@ -57,7 +57,14 @@ int parse_arguments(int argc, char *argv[], quikc_config_t *config) {
 }
 
 void print_help(const char *program_name) {
-    printf("QuikC v%s - Simple C Compiler and Runner\n\n", QUIKC_VERSION);
+    printf("\n");
+    printf(" ██████╗ ██╗   ██╗██╗██╗  ██╗ ██████╗\n");
+    printf("██╔═══██╗██║   ██║██║██║ ██╔╝██╔════╝\n");
+    printf("██║   ██║██║   ██║██║█████╔╝ ██║     \n");
+    printf("██║▄▄ ██║██║   ██║██║██╔═██╗ ██║     \n");
+    printf("╚██████╔╝╚██████╔╝██║██║  ██╗╚██████╗\n");
+    printf(" ╚══▀▀═╝  ╚═════╝ ╚═╝╚═╝  ╚═╝ ╚═════╝\n");
+    printf("\nQuikC v%s - One command. Any platform. Pure C.\n\n", QUIKC_VERSION);
     printf("Usage: %s [options] <source_file>\n\n", program_name);
     printf("Options:\n");
     printf("  -h, --help        Show this help message\n");
@@ -73,6 +80,7 @@ void print_help(const char *program_name) {
 }
 
 void print_version(void) {
-    printf("QuikC version %s\n", QUIKC_VERSION);
-    printf("Cross-platform C compilation tool\n");
+    printf("QuikC v%s\n", QUIKC_VERSION);
+    printf("🚀 Cross-platform C compilation made simple\n");
+    printf("❤️  Open source • MIT Licensed\n");
 }
