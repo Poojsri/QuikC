@@ -42,6 +42,8 @@ int main(int argc, char *argv[]) {
     }
     
     if (config.verbose) {
+        platform_type_t platform = detect_platform();
+        printf("Platform: %s\n", get_platform_name(platform));
         printf("Using compiler: %s\n", config.compiler);
         printf("Source file: %s\n", config.source_file);
     }

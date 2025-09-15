@@ -20,6 +20,15 @@
     #define EXECUTABLE_EXTENSION ""
 #endif
 
+// Platform types
+typedef enum {
+    PLATFORM_UNKNOWN = 0,
+    PLATFORM_LINUX,
+    PLATFORM_WSL,
+    PLATFORM_WINDOWS,
+    PLATFORM_MACOS
+} platform_type_t;
+
 // Core structures
 typedef struct {
     char source_file[MAX_PATH_LENGTH];
@@ -39,5 +48,11 @@ int run_executable(const char *executable_path);
 void print_help(const char *program_name);
 void print_version(void);
 int file_exists(const char *filename);
+
+// Platform detection
+platform_type_t detect_platform(void);
+const char* get_platform_name(platform_type_t platform);
+int is_wsl(void);
+void test_platform_detection(void);
 
 #endif // QUIKC_H

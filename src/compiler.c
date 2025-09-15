@@ -1,14 +1,24 @@
 #include "quikc.h"
 
 int detect_compiler(char *compiler_path) {
-    const char *compilers[] = {"gcc", "clang", "cc", NULL};
+    platform_type_t platform = detect_platform();
+    const char **compilers_to_use;
     
-#ifdef PLATFORM_WINDOWS
+    // Platform-specific compiler lists
+    const char *unix_compilers[] = {"gcc", "clang", "cc", NULL};
     const char *win_compilers[] = {"gcc.exe", "clang.exe", "cl.exe", NULL};
-    const char **compilers_to_use = win_compilers;
-#else
-    const char **compilers_to_use = compilers;
-#endif
+    
+    switch (platform) {
+        case PLATFORM_WINDOWS:
+            compilers_to_use = win_compilers;
+            break;
+        case PLATFORM_LINUX:
+        case PLATFORM_WSL:
+        case PLATFORM_MACOS:
+        default:
+            compilers_to_use = unix_compilers;
+            break;
+    }
     
     // If compiler is already specified and exists, use it
     if (strlen(compiler_path) > 0) {

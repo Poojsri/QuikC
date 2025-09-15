@@ -11,6 +11,10 @@ int parse_arguments(int argc, char *argv[], quikc_config_t *config) {
         else if (strcmp(argv[i], "--verbose") == 0) {
             config->verbose = 1;
         }
+        else if (strcmp(argv[i], "--test-platform") == 0) {
+            test_platform_detection();
+            exit(0);
+        }
         else if (strcmp(argv[i], "--no-run") == 0) {
             config->run_after_compile = 0;
         }
@@ -72,7 +76,8 @@ void print_help(const char *program_name) {
     printf("  -c, --compiler    Specify compiler (default: gcc)\n");
     printf("  -o, --output      Specify output executable name\n");
     printf("  --no-run          Compile only, don't run\n");
-    printf("  --verbose         Enable verbose output\n\n");
+    printf("  --verbose         Enable verbose output\n");
+    printf("  --test-platform   Test platform detection\n\n");
     printf("Examples:\n");
     printf("  %s hello.c                 # Compile and run hello.c\n", program_name);
     printf("  %s --no-run test.c         # Compile test.c only\n", program_name);
